@@ -1,42 +1,269 @@
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* ====== FLAT 2D STICKER PALETTE ====== */
+
+  /* Primarios */
+  --color-brand-coffee: #6F4E37;
+  --color-brand-coffee-light: #A67B5B;
+  --color-brand-cream: #FFF5E1;
+  --color-brand-pink: #FFD1DC;
+  --color-brand-warm: #FFF5E1;
+
+  /* Accent — solid pastels */
+  --color-accent-pink: #FFD1DC;
+  --color-accent-green: #C8E6C9;
+  --color-accent-purple: #E1BEE7;
+  --color-accent-blue: #BBDEFB;
+  --color-accent-orange: #FFE0B2;
+  --color-accent-peach: #FFCCBC;
+  --color-accent-yellow: #FFF9C4;
+  --color-accent-mint: #B2DFDB;
+
+  /* Cards — soft solid fills */
+  --color-card-yellow: #FFF9C4;
+  --color-card-green: #C8E6C9;
+  --color-card-blue: #BBDEFB;
+  --color-card-pink: #FFD1DC;
+  --color-card-purple: #E1BEE7;
+  --color-card-peach: #FFCCBC;
+  --color-card-mint: #B2DFDB;
+  --color-card-cream: #FFF5E1;
+
+  /* Neutros */
+  --color-bg: #FFFFFF;
+  --color-bg-white: #FFFFFF;
+  --color-bg-header: rgba(255, 255, 255, 0.95);
+  --color-border: #2D2D2D;
+  --color-border-light: #2D2D2D;
+  --color-text-primary: #2D2D2D;
+  --color-text-secondary: #5C4033;
+  --color-text-muted: #8B7355;
+  --color-text-disabled: #C4B09A;
+  --color-text-white: #FFFFFF;
+
+  /* Tipografia — rounded, friendly */
+  --text-xs: 11px;
+  --text-sm: 13px;
+  --text-base: 15px;
+  --text-lg: 17px;
+  --text-xl: 19px;
+  --text-2xl: 23px;
+  --text-3xl: 30px;
+  --text-4xl: 36px;
+
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+  --font-extrabold: 800;
+
+  /* Espaciado — generous, breathable */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 20px;
+  --space-2xl: 24px;
+  --space-3xl: 32px;
+  --space-4xl: 48px;
+
+  /* Bordes — exaggerated sticker roundness */
+  --radius-sm: 20px;
+  --radius-md: 24px;
+  --radius-lg: 28px;
+  --radius-full: 50px;
+  --radius-circle: 50%;
+
+  /* Sombras — HARD flat 2D (no blur) */
+  --shadow-card: 3px 3px 0 #2D2D2D;
+  --shadow-card-hover: 4px 4px 0 #2D2D2D;
+  --shadow-card-selected: 4px 4px 0 #6F4E37;
+  --shadow-button: 4px 4px 0 #2D2D2D;
+  --shadow-soft: 3px 3px 0 #2D2D2D;
+
+  /* Easing */
+  --ease-default: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: 'Fredoka', 'Quicksand', sans-serif;
+  color: var(--color-text-primary);
+  background: var(--color-bg);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-weight: 500;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-weight: 500;
+}
+
+/* ======= STICKER BUTTON INTERACTIVITY ======= */
+
+.sticker-btn {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sticker-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 5px 5px 0 #2D2D2D;
+}
+
+.sticker-btn:active {
+  transform: scale(0.95) translateY(2px);
+  box-shadow: 2px 2px 0 #2D2D2D;
+}
+
+.sticker-btn-outline {
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.sticker-btn-outline:hover {
+  background: var(--color-brand-cream);
+  transform: translateY(-1px);
+  box-shadow: 4px 4px 0 #2D2D2D;
+}
+
+.sticker-btn-outline:active {
+  transform: scale(0.95) translateY(2px);
+  box-shadow: 1px 1px 0 #2D2D2D;
+}
+
+/* Option card hover */
+.sticker-card {
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.sticker-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 5px 5px 0 #2D2D2D;
+}
+
+.sticker-card:active {
+  transform: scale(0.96) translateY(1px);
+  box-shadow: 2px 2px 0 #2D2D2D;
+}
+
+/* ======= ANIMATIONS ======= */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
   }
 }
 
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@keyframes popIn {
+  0% {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+
+  70% {
+    transform: scale(1.03);
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
 }
 
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+@keyframes gentleRock {
+
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  25% {
+    transform: rotate(-2deg);
+  }
+
+  75% {
+    transform: rotate(2deg);
+  }
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+@keyframes draw {
+  from {
+    stroke-dashoffset: 100;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes dotPulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.2);
+  }
+}
+
+@keyframes confettiDrop {
+  0% {
+    opacity: 0;
+    transform: translateY(-20px) rotate(0deg) scale(0);
+  }
+
+  60% {
+    opacity: 0.7;
+    transform: translateY(3px) rotate(180deg) scale(1.05);
+  }
+
+  100% {
+    opacity: 0.45;
+    transform: translateY(0) rotate(200deg) scale(1);
   }
 }
